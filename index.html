@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Teatro Rumbo</title>
+<title>Teatro Rumbo — Pinar del Río, Cuba</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-
 :root{
   --ink:#080706;
   --gold:#C9A84C;
@@ -16,95 +15,466 @@
   --dim:#1a1814;
   --mid:#2e2a22;
 }
-
 html{scroll-behavior:smooth;}
 body{background:var(--ink);color:var(--cream);font-family:'Josefin Sans',sans-serif;font-weight:300;overflow-x:hidden;}
 
-/* ═══════════════════════════════
-   LOADER
-═══════════════════════════════ */
-#loader{
-  position:fixed;inset:0;z-index:999;
-  background:var(--ink);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:opacity 0.8s ease 0.2s;
-}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease 0.2s;}
 #loader.done{opacity:0;pointer-events:none;}
-
-.loader-mask{
-  width:120px;height:2px;background:var(--mid);overflow:hidden;margin-bottom:2rem;
-}
-.loader-bar{
-  height:100%;background:var(--gold);
-  animation:loadbar 1.8s cubic-bezier(.4,0,.2,1) forwards;
-}
+.loader-mask{width:120px;height:2px;background:var(--mid);overflow:hidden;margin-bottom:2rem;}
+.loader-bar{height:100%;background:var(--gold);animation:loadbar 1.8s cubic-bezier(.4,0,.2,1) forwards;}
 @keyframes loadbar{from{width:0}to{width:100%}}
-
-.loader-text{
-  font-family:'Cormorant Garamond',serif;
-  font-size:2.5rem;font-weight:300;letter-spacing:0.5em;
-  color:var(--gold);
-  opacity:0;animation:fadeup 0.6s ease 0.3s forwards;
-}
-.loader-sub{
-  font-size:0.55rem;letter-spacing:0.6em;text-transform:uppercase;
-  opacity:0;margin-top:0.5rem;
-  animation:fadeup 0.6s ease 0.7s forwards;
-}
+.loader-text{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;letter-spacing:0.5em;color:var(--gold);opacity:0;animation:fadeup 0.6s ease 0.3s forwards;}
+.loader-sub{font-size:0.55rem;letter-spacing:0.6em;text-transform:uppercase;opacity:0;margin-top:0.5rem;animation:fadeup 0.6s ease 0.7s forwards;}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* ═══════════════════════════════
-   NAV
-═══════════════════════════════ */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  padding:1.5rem 3rem;
-  display:flex;align-items:center;justify-content:space-between;
-  transition:background 0.4s;
-}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s;}
 nav.scrolled{background:rgba(8,7,6,0.96);border-bottom:1px solid rgba(201,168,76,0.2);}
-
-.nav-logo{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.3rem;font-weight:300;letter-spacing:0.35em;
-  color:var(--gold);text-decoration:none;
-  text-transform:uppercase;
-}
-
-.nav-links{list-style:none;display:flex;gap:2.5rem;}
-.nav-links a{
-  color:var(--cream);text-decoration:none;
-  font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;
-  opacity:0.55;transition:opacity 0.2s,color 0.2s;
-  position:relative;
-}
-.nav-links a::after{
-  content:'';position:absolute;bottom:-4px;left:0;right:0;
-  height:1px;background:var(--gold);
-  transform:scaleX(0);transition:transform 0.3s;
-}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;letter-spacing:0.35em;color:var(--gold);text-decoration:none;text-transform:uppercase;}
+.nav-links{list-style:none;display:flex;gap:2rem;}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;opacity:0.55;transition:opacity 0.2s,color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
 .nav-links a:hover{opacity:1;color:var(--gold);}
 .nav-links a:hover::after{transform:scaleX(1);}
 
-/* ═══════════════════════════════
-   ART DECO SVG ORNAMENTS (inline)
-═══════════════════════════════ */
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-geo{position:absolute;inset:0;z-index:0;background:var(--ink);}
+.ray{position:absolute;bottom:-10%;left:50%;width:2px;height:130%;background:linear-gradient(to top,rgba(201,168,76,0.12),transparent);transform-origin:bottom center;}
+.arch-wrap{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:160vmax;height:160vmax;pointer-events:none;}
+.arch{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,0.07);top:50%;left:50%;transform:translate(-50%,-50%);animation:archpulse 6s ease-in-out infinite;}
+.arch:nth-child(1){width:30%;height:30%;animation-delay:0s;}
+.arch:nth-child(2){width:50%;height:50%;animation-delay:0.4s;}
+.arch:nth-child(3){width:70%;height:70%;animation-delay:0.8s;}
+.arch:nth-child(4){width:90%;height:90%;animation-delay:1.2s;}
+.arch:nth-child(5){width:110%;height:110%;animation-delay:1.6s;}
+@keyframes archpulse{0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.01);}}
+.hero-lines{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(201,168,76,0.04) 59px,rgba(201,168,76,0.04) 60px);}
+.hero-overlay{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 70% 70% at 50% 60%,transparent 30%,var(--ink) 80%);}
+.hero-center{position:relative;z-index:3;text-align:center;padding:0 2rem;}
+.hero-pre{font-size:0.6rem;letter-spacing:0.7em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeup 0.7s ease 2s forwards;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,14vw,11rem);font-weight:300;line-height:0.85;letter-spacing:0.12em;text-transform:uppercase;opacity:0;animation:fadeup 0.9s ease 2.1s forwards;}
+.hero-title .gold{display:block;color:var(--gold);font-style:italic;font-size:clamp(4.5rem,16vw,13rem);}
+.hero-bar{width:0;height:1px;background:var(--gold);margin:1.5rem auto;animation:barExpand 1s ease 2.8s forwards;}
+@keyframes barExpand{to{width:200px;}}
+.hero-sub{font-size:0.7rem;letter-spacing:0.35em;text-transform:uppercase;opacity:0;animation:fadeup 0.7s ease 3s forwards;max-width:400px;margin:0 auto 2.5rem;line-height:2;}
+.hero-sub span{color:var(--gold);}
+.hero-btn{display:inline-block;padding:0.9rem 3rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;position:relative;overflow:hidden;opacity:0;animation:fadeup 0.7s ease 3.2s forwards;transition:color 0.4s;}
+.hero-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform 0.4s cubic-bezier(.4,0,.2,1);}
+.hero-btn:hover{color:var(--ink);}
+.hero-btn:hover::before{transform:translateX(0);}
+.hero-btn span{position:relative;z-index:1;}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0;animation:fadeup 0.7s ease 3.5s forwards;}
+.scroll-hint span{font-size:0.55rem;letter-spacing:0.4em;opacity:0.4;text-transform:uppercase;}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollDrop 2s ease-in-out infinite;}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 .deco-corner{position:absolute;width:80px;height:80px;}
 .deco-corner.tl{top:20px;left:20px;}
 .deco-corner.tr{top:20px;right:20px;transform:scaleX(-1);}
 .deco-corner.bl{bottom:20px;left:20px;transform:scaleY(-1);}
 .deco-corner.br{bottom:20px;right:20px;transform:scale(-1,-1);}
 
-/* ═══════════════════════════════
-   HERO
-═══════════════════════════════ */
-.hero{
-  position:relative;height:100vh;min-height:600px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-}
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid rgba(201,168,76,0.15);border-bottom:1px solid rgba(201,168,76,0.15);padding:1.2rem 0;background:var(--dim);}
+.marquee-track{display:flex;animation:marquee 20s linear infinite;width:max-content;}
+.marquee-item{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;font-weight:300;letter-spacing:0.2em;color:var(--gold);padding:0 3rem;white-space:nowrap;opacity:0.7;}
+.marquee-sep{color:var(--gold);opacity:0.3;padding:0 1rem;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* Animated geometric background */
+/* SECTIONS */
+.section{padding:8rem 4rem;max-width:1200px;margin:0 auto;}
+.eyebrow{display:flex;align-items:center;gap:1.5rem;font-size:0.6rem;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);margin-bottom:4rem;}
+.eyebrow::before,.eyebrow::after{content:'◆';font-size:0.4rem;color:var(--gold);}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* ABOUT */
+#nosotros{border-top:1px solid rgba(201,168,76,0.15);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;line-height:1.15;margin-bottom:2rem;}
+.about-h em{font-style:italic;color:var(--gold);}
+.about-p{opacity:0.6;line-height:2;font-size:0.9rem;margin-bottom:1.2rem;}
+.photo-frame{position:relative;display:inline-block;width:100%;}
+.photo-frame img{width:100%;height:520px;object-fit:cover;filter:sepia(20%) contrast(1.05);display:block;}
+.photo-frame::before,.photo-frame::after{content:'';position:absolute;width:40px;height:40px;border-color:var(--gold);border-style:solid;}
+.photo-frame::before{top:-8px;left:-8px;border-width:1px 0 0 1px;}
+.photo-frame::after{bottom:-8px;right:-8px;border-width:0 1px 1px 0;}
+.photo-inner-frame{position:absolute;inset:0;border:1px solid rgba(201,168,76,0.2);pointer-events:none;}
+
+/* DECO DIVIDER */
+.deco-divider{display:flex;align-items:center;justify-content:center;gap:1rem;padding:3rem 0;max-width:1200px;margin:0 auto;}
+.deco-divider .line{flex:1;height:1px;background:rgba(201,168,76,0.2);}
+.deco-divider .ornament{color:var(--gold);font-size:0.8rem;letter-spacing:0.3em;white-space:nowrap;}
+
+/* GALLERY */
+#galeria{padding:6rem 4rem;}
+.gallery-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:300;text-align:center;margin-bottom:4rem;letter-spacing:0.08em;}
+.gallery-h span{color:var(--gold);font-style:italic;}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:240px 240px;gap:6px;max-width:1200px;margin:0 auto;}
+.g1{grid-column:1/6;grid-row:1/3;}
+.g2{grid-column:6/9;grid-row:1/2;}
+.g3{grid-column:9/13;grid-row:1/2;}
+.g4{grid-column:6/8;grid-row:2/3;}
+.g5{grid-column:8/11;grid-row:2/3;}
+.g6{grid-column:11/13;grid-row:2/3;}
+.gallery-item{overflow:hidden;position:relative;cursor:pointer;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:sepia(15%) contrast(1.05) brightness(0.9);transition:transform 0.7s cubic-bezier(.4,0,.2,1),filter 0.5s;}
+.gallery-item:hover img{transform:scale(1.06);filter:sepia(0%) contrast(1.1) brightness(1);}
+.gallery-item::after{content:'';position:absolute;inset:0;border:1px solid transparent;transition:border-color 0.4s;}
+.gallery-item:hover::after{border-color:rgba(201,168,76,0.5);}
+
+/* OBRAS */
+#obras{border-top:1px solid rgba(201,168,76,0.15);}
+.obras-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,4rem);font-weight:300;margin-bottom:4rem;letter-spacing:0.05em;}
+.obras-h em{color:var(--gold);font-style:italic;}
+.obra-row{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:2rem;padding:2rem 0;border-bottom:1px solid rgba(201,168,76,0.1);cursor:pointer;position:relative;transition:padding-left 0.3s;overflow:hidden;text-decoration:none;color:var(--cream);}
+.obra-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(201,168,76,0.04);transition:width 0.4s;}
+.obra-row:hover::before{width:100%;}
+.obra-row:hover{padding-left:1rem;}
+.obra-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(201,168,76,0.25);line-height:1;transition:color 0.3s;}
+.obra-row:hover .obra-num{color:var(--gold);}
+.obra-info .obra-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;letter-spacing:0.03em;transition:color 0.3s;margin-bottom:0.3rem;}
+.obra-row:hover .obra-name{color:var(--gold);}
+.obra-info .obra-desc{font-size:0.7rem;opacity:0.4;letter-spacing:0.15em;line-height:1.6;}
+.obra-tag{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;opacity:0.35;transition:opacity 0.3s;}
+.obra-row:hover .obra-tag{opacity:0.7;}
+.obra-badge{display:inline-block;padding:0.3rem 0.8rem;border:1px solid var(--gold);color:var(--gold);font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;}
+
+/* EQUIPO */
+#equipo{border-top:1px solid rgba(201,168,76,0.15);}
+.equipo-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,4rem);font-weight:300;margin-bottom:4rem;}
+.equipo-h em{color:var(--gold);font-style:italic;}
+.equipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;}
+.miembro{border-bottom:1px solid rgba(201,168,76,0.1);padding-bottom:2rem;transition:border-color 0.3s;}
+.miembro:hover{border-color:rgba(201,168,76,0.4);}
+.miembro-foto{width:100%;height:220px;object-fit:cover;filter:grayscale(30%) sepia(10%);margin-bottom:1.5rem;transition:filter 0.4s;display:block;background:var(--dim);}
+.miembro:hover .miembro-foto{filter:grayscale(0%) sepia(5%);}
+.miembro-foto-placeholder{width:100%;height:220px;background:var(--dim);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,168,76,0.1);}
+.miembro-foto-placeholder span{font-size:2rem;color:rgba(201,168,76,0.2);}
+.miembro-nombre{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;margin-bottom:0.3rem;}
+.miembro-rol{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);opacity:0.7;}
+.miembro-nota{font-size:0.75rem;opacity:0.4;margin-top:0.5rem;font-style:italic;}
+
+/* CONTACT */
+#contacto{border-top:1px solid rgba(201,168,76,0.15);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:start;}
+.contact-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.5rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem;}
+.contact-h em{color:var(--gold);font-style:italic;}
+.contact-p{opacity:0.5;font-size:0.85rem;line-height:2;margin-bottom:2.5rem;}
+.contact-detail{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(201,168,76,0.1);}
+.contact-detail .d-label{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);width:80px;flex-shrink:0;}
+.contact-detail .d-val{font-size:0.85rem;opacity:0.6;}
+.form-field{margin-bottom:1rem;position:relative;}
+.form-field input,.form-field textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(201,168,76,0.25);color:var(--cream);padding:1rem 0;font-family:'Josefin Sans',sans-serif;font-size:0.85rem;font-weight:300;letter-spacing:0.1em;outline:none;transition:border-color 0.3s;resize:none;}
+.form-field textarea{height:100px;}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--gold);}
+.form-field input::placeholder,.form-field textarea::placeholder{opacity:0.35;letter-spacing:0.2em;font-size:0.75rem;text-transform:uppercase;}
+.form-btn{margin-top:2rem;display:inline-flex;align-items:center;gap:1rem;background:none;border:1px solid var(--gold);color:var(--gold);padding:1rem 2.5rem;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:color 0.4s;}
+.form-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform 0.4s cubic-bezier(.4,0,.2,1);}
+.form-btn:hover{color:var(--ink);}
+.form-btn:hover::before{transform:translateY(0);}
+.form-btn span{position:relative;z-index:1;}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(201,168,76,0.15);padding:3rem 4rem;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;font-weight:300;}
+.ft-copy{font-size:0.6rem;opacity:0.25;letter-spacing:0.2em;}
+.ft-geo{font-size:0.6rem;opacity:0.4;letter-spacing:0.25em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;}
+.ft-geo::before{content:'◆';font-size:0.35rem;color:var(--gold);}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .section{padding:5rem 1.5rem;}
+  #galeria{padding:5rem 1.5rem;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .photo-frame img{height:320px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,200px);}
+  .g1{grid-column:1/3;grid-row:1/2;}
+  .g2{grid-column:1/2;grid-row:2/3;}
+  .g3{grid-column:2/3;grid-row:2/3;}
+  .g4{grid-column:1/2;grid-row:3/4;}
+  .g5{grid-column:2/3;grid-row:3/4;}
+  .g6{grid-column:1/3;grid-row:4/5;}
+  .equipo-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+  .contact-grid{grid-template-columns:1fr;gap:3rem;}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2.5rem 1.5rem;}
+  .obra-row{grid-template-columns:50px 1fr;gap:1rem;}
+  .obra-tag{display:none;}
+}
+@media(max-width:600px){
+  .equipo-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">RUMBO</div>
+  <div class="loader-sub">Teatro · Pinar del Río</div>
+  <div class="loader-mask" style="margin-top:2rem"><div class="loader-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">Teatro Rumbo</a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#obras">Obras</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-geo">
+    <div class="ray" style="transform:rotate(-70deg)"></div>
+    <div class="ray" style="transform:rotate(-55deg)"></div>
+    <div class="ray" style="transform:rotate(-40deg)"></div>
+    <div class="ray" style="transform:rotate(-25deg)"></div>
+    <div class="ray" style="transform:rotate(-10deg)"></div>
+    <div class="ray" style="transform:rotate(10deg)"></div>
+    <div class="ray" style="transform:rotate(25deg)"></div>
+    <div class="ray" style="transform:rotate(40deg)"></div>
+    <div class="ray" style="transform:rotate(55deg)"></div>
+    <div class="ray" style="transform:rotate(70deg)"></div>
+    <div class="arch-wrap">
+      <div class="arch"></div><div class="arch"></div><div class="arch"></div>
+      <div class="arch"></div><div class="arch"></div>
+    </div>
+  </div>
+  <div class="hero-lines"></div>
+  <div class="hero-overlay"></div>
+  <svg class="deco-corner tl" viewBox="0 0 80 80" fill="none"><path d="M2 2 L30 2 M2 2 L2 30" stroke="#C9A84C" stroke-width="1"/><path d="M8 8 L22 8 M8 8 L8 22" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/><circle cx="2" cy="2" r="1.5" fill="#C9A84C"/></svg>
+  <svg class="deco-corner tr" viewBox="0 0 80 80" fill="none"><path d="M2 2 L30 2 M2 2 L2 30" stroke="#C9A84C" stroke-width="1"/><path d="M8 8 L22 8 M8 8 L8 22" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/><circle cx="2" cy="2" r="1.5" fill="#C9A84C"/></svg>
+  <svg class="deco-corner bl" viewBox="0 0 80 80" fill="none"><path d="M2 2 L30 2 M2 2 L2 30" stroke="#C9A84C" stroke-width="1"/><path d="M8 8 L22 8 M8 8 L8 22" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/><circle cx="2" cy="2" r="1.5" fill="#C9A84C"/></svg>
+  <svg class="deco-corner br" viewBox="0 0 80 80" fill="none"><path d="M2 2 L30 2 M2 2 L2 30" stroke="#C9A84C" stroke-width="1"/><path d="M8 8 L22 8 M8 8 L8 22" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/><circle cx="2" cy="2" r="1.5" fill="#C9A84C"/></svg>
+  <div class="hero-center">
+    <p class="hero-pre">◆ &nbsp; Pinar del Río, Cuba &nbsp; ◆</p>
+    <h1 class="hero-title">Teatro<span class="gold">Rumbo</span></h1>
+    <div class="hero-bar"></div>
+    <p class="hero-sub">Arte escénico que confronta<br/><span>emociona · transforma</span></p>
+    <a href="#nosotros" class="hero-btn"><span>Descubrir el teatro</span></a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Teatro Rumbo</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Pinar del Río</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Arte Escénico</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Irán Capote</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Dramaturgia</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Cuba</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Teatro Rumbo</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Pinar del Río</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Arte Escénico</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Irán Capote</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Dramaturgia</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Cuba</span><span class="marquee-sep">◆</span>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<section class="section" id="nosotros">
+  <p class="eyebrow reveal">Quiénes somos</p>
+  <div class="about-grid">
+    <div class="reveal-left">
+      <h2 class="about-h">Teatro que encuentra<br/><em>su rumbo</em><br/>en cada escena</h2>
+      <p class="about-p">Teatro Rumbo es un grupo independiente de artes escénicas con sede en Pinar del Río, Cuba. Nacimos de la convicción de que el teatro es el espacio donde la realidad se desnuda y el público se reconoce.</p>
+      <p class="about-p">Bajo la dirección artística de Irán Capote, nuestras puestas en escena exploran lo humano desde lo íntimo: el cuerpo, la palabra, la emoción en carne viva. Sin filtros. Sin distancias.</p>
+      <p class="about-p">Nuestro trabajo ha sido reconocido en la revista <em>Tablas</em>, la publicación cubana de artes escénicas más importante del país.</p>
+    </div>
+    <div class="reveal-right">
+      <div class="photo-frame">
+        <img src="FB_IMG_1745795939138.jpg" alt="Teatro Rumbo en escena"/>
+        <div class="photo-inner-frame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-divider">
+  <div class="line"></div>
+  <div class="ornament">◆ &nbsp; Teatro · Cuerpo · Emoción &nbsp; ◆</div>
+  <div class="line"></div>
+</div>
+
+<!-- GALLERY -->
+<section id="galeria">
+  <h2 class="gallery-h reveal"><span>En</span> Escena</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item g1 reveal"><img src="FB_IMG_1745796020928.jpg" alt="Teatro Rumbo"/></div>
+    <div class="gallery-item g2 reveal"><img src="FB_IMG_1745795961119.jpg" alt="Teatro Rumbo"/></div>
+    <div class="gallery-item g3 reveal"><img src="FB_IMG_1745795931529.jpg" alt="Teatro Rumbo"/></div>
+    <div class="gallery-item g4 reveal"><img src="IMG_20250503_210718154.jpg" alt="Teatro Rumbo"/></div>
+    <div class="gallery-item g5 reveal"><img src="IMG_20250503_204040643.jpg" alt="Teatro Rumbo"/></div>
+    <div class="gallery-item g6 reveal"><img src="IMG_20250503_210556149.jpg" alt="Teatro Rumbo"/></div>
+  </div>
+</section>
+
+<div class="deco-divider">
+  <div class="line"></div>
+  <div class="ornament">◆ &nbsp; Repertorio &nbsp; ◆</div>
+  <div class="line"></div>
+</div>
+
+<!-- OBRAS -->
+<section class="section" id="obras">
+  <p class="eyebrow reveal">Repertorio</p>
+  <h2 class="obras-h reveal">Nuestras <em>obras</em></h2>
+
+  <a class="obra-row reveal" href="tren.html">
+    <div class="obra-num">01</div>
+    <div class="obra-info">
+      <div class="obra-name">Este tren se llama deseo</div>
+      <div class="obra-desc">Adaptación cubana de Tennessee Williams · Escrita y dirigida por Irán Capote</div>
+    </div>
+    <div class="obra-tag">Drama · 4 actores</div>
+  </a>
+
+  <a class="obra-row reveal" href="gotas.html">
+    <div class="obra-num">02</div>
+    <div class="obra-info">
+      <div class="obra-name">Gotas de agua sobre piedras calientes</div>
+      <div class="obra-desc">Adaptación cubana de Fassbinder · Dirigida por Irán Capote · Reseñada en Revista Tablas 2024</div>
+    </div>
+    <div class="obra-tag">Drama · Poder · Sumisión</div>
+  </a>
+
+  <a class="obra-row reveal" href="anestesia.html">
+    <div class="obra-num">03</div>
+    <div class="obra-info">
+      <div class="obra-name">Anestesia / Voces urbanas</div>
+      <div class="obra-desc">Nueva producción de Teatro Rumbo · Próximo estreno</div>
+    </div>
+    <div class="obra-badge">Próximamente</div>
+  </a>
+</section>
+
+<div class="deco-divider">
+  <div class="line"></div>
+  <div class="ornament">◆ &nbsp; El Equipo &nbsp; ◆</div>
+  <div class="line"></div>
+</div>
+
+<!-- EQUIPO -->
+<section class="section" id="equipo">
+  <p class="eyebrow reveal">Quiénes lo hacen</p>
+  <h2 class="equipo-h reveal">Nuestro <em>equipo</em></h2>
+  <div class="equipo-grid">
+
+    <div class="miembro reveal">
+      <div class="miembro-foto-placeholder"><span>◆</span></div>
+      <div class="miembro-nombre">Irán Capote</div>
+      <div class="miembro-rol">Director General y Artístico</div>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-foto-placeholder"><span>◆</span></div>
+      <div class="miembro-nombre">Sandra Pérez</div>
+      <div class="miembro-rol">Actriz</div>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-foto-placeholder"><span>◆</span></div>
+      <div class="miembro-nombre">Yune Martínez</div>
+      <div class="miembro-rol">Actriz</div>
+      <div class="miembro-nota">Colaboradora artística recurrente</div>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-foto-placeholder"><span>◆</span></div>
+      <div class="miembro-nombre">Alejandra Torres</div>
+      <div class="miembro-rol">Productora</div>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-foto-placeholder"><span>◆</span></div>
+      <div class="miembro-nombre">Christian</div>
+      <div class="miembro-rol">Técnico de Sonido</div>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-foto-placeholder"><span>◆</span></div>
+      <div class="miembro-nombre">Daysi Díaz Padrón</div>
+      <div class="miembro-rol">Asesora</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="deco-divider">
+  <div class="line"></div>
+  <div class="ornament">◆ &nbsp; Escríbenos &nbsp; ◆</div>
+  <div class="line"></div>
+</div>
+
+<!-- CONTACTO -->
+<section class="section" id="contacto">
+  <p class="eyebrow reveal">Contacto</p>
+  <div class="contact-grid">
+    <div class="reveal-left">
+      <h2 class="contact-h">Hablemos<br/>de <em>teatro</em></h2>
+      <p class="contact-p">¿Quieres invitarnos, colaborar o saber cuándo es la próxima función? Escríbenos.</p>
+      <div class="contact-detail">
+        <span class="d-label">Lugar</span>
+        <span class="d-val">Pinar del Río, Cuba</span>
+      </div>
+      <div class="contact-detail">
+        <span class="d-label">Redes</span>
+        <span class="d-val">@teatrorumbo</span>
+      </div>
+      <div class="contact-detail">
+        <span class="d-label">Tipo</span>
+        <span class="d-val">Grupo independiente de artes escénicas</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="form-field">
+        <input type="text" placeholder="Tu nombre" id="f-nombre"/>
+      </div>
+      <div class="form-field">
+        <input type="email" placeholder="Tu correo" id="f-email"/>
+      </div>
+      <div class="form-field">
+        <textarea placeholder="Tu mensaje..." id="f-msg"></textarea>
+      </div>
+      <button class="form-btn" type="button"><span>Enviar mensaje &nbsp; ◆</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="ft-logo">Teatro Rumbo</span>
+  <span class="ft-copy">© 2025 · Todos los derechos reservados</span>
+  <span class="ft-geo">Pinar del Río · Cuba</span>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('done');},2000);});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60);});
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.12});
+revealEls.forEach(el=>io.observe(el));
+</script>
+</body>
+  </html>/* Animated geometric background */
 .hero-geo{
   position:absolute;inset:0;z-index:0;
   background:var(--ink);
